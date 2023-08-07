@@ -21,7 +21,7 @@ export const navOptions = [
   },
   {
     id: "listingKids",
-    label: "kids",
+    label: "Kids",
     path: "/product/listing/kids",
   },
 ];
@@ -189,17 +189,25 @@ export const AvailableSizes = [
 ];
 
 export const firebaseConfig = {
-  apiKey: "API_KEY",
-  authDomain: "AUTH_DOMAIN",
-  projectId: "PROJECT_ID",
-  storageBucket: "STROAGE_BUCKET",
-  messagingSenderId: "MESSAGING_SENDER_ID",
-  appId: "APP_ID",
-  measurementId: "MEASUREMENT_ID",
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
+  measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID,
 };
 
-export const firebaseStroageURL =
-  "YOUR_FIREBASE_STROAGE_URL";
+export const firebaseStorageURL =
+  process.env.NEXT_PUBLIC_FIREBASE_STORAGE_URL;
+
+// Resolve the base URL for API calls.
+// On the server (SSR / server components) fetch needs an absolute URL, so we
+// use NEXT_PUBLIC_SITE_URL. On the client a relative path is enough.
+export const getApiBase = () =>
+  typeof window === "undefined"
+    ? process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
+    : "";
 
 export const addNewAddressFormControls = [
   {

@@ -11,7 +11,7 @@ import {
   AvailableSizes,
   adminAddProductformControls,
   firebaseConfig,
-  firebaseStroageURL,
+  firebaseStorageURL,
 } from "@/utils";
 import { initializeApp } from "firebase/app";
 import {
@@ -26,7 +26,7 @@ import { toast } from "react-toastify";
 import { resolve } from "styled-jsx/css";
 
 const app = initializeApp(firebaseConfig);
-const storage = getStorage(app, firebaseStroageURL);
+const storage = getStorage(app, firebaseStorageURL);
 
 const createUniqueFileName = (getFile) => {
   const timeStamp = Date.now();
@@ -45,7 +45,6 @@ async function helperForUPloadingImageToFirebase(file) {
       "state_changed",
       (snapshot) => {},
       (error) => {
-        console.log(error);
         reject(error);
       },
       () => {
@@ -79,7 +78,6 @@ export default function AdminAddNewProduct() {
     setCurrentUpdatedProduct,
   } = useContext(GlobalContext);
 
-  console.log(currentUpdatedProduct);
 
   const router = useRouter();
 
@@ -123,7 +121,6 @@ export default function AdminAddNewProduct() {
         ? await updateAProduct(formData)
         : await addNewProduct(formData);
 
-    console.log(res);
 
     if (res.success) {
       setComponentLevelLoader({ loading: false, id: "" });
@@ -145,7 +142,6 @@ export default function AdminAddNewProduct() {
     }
   }
 
-  console.log(formData);
 
   return (
     <div className="w-full mt-5 mr-0 mb-0 ml-0 relative">

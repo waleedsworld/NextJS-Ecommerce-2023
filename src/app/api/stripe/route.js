@@ -5,6 +5,10 @@ const stripe = require("stripe")(process.env.STRIPE_SECRET_KEY);
 
 export const dynamic = "force-dynamic";
 
+// Base URL used for Stripe redirect targets. Falls back to localhost in dev.
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+
 export async function POST(req) {
   try {
     const isAuthUser = await AuthUser(req);
@@ -15,8 +19,8 @@ export async function POST(req) {
         payment_method_types: ["card"],
         line_items: res,
         mode: "payment",
-        success_url: "http://localhost:3000/checkout" + "?status=success",
-        cancel_url: "http://localhost:3000/checkout" + "?status=cancel",
+        success_url: `${siteUrl}/checkout?status=success`,
+        cancel_url: `${siteUrl}/checkout?status=cancel`,
       });
 
       return NextResponse.json({
