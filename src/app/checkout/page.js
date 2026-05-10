@@ -32,7 +32,6 @@ export default function Checkout() {
     "pk_test_51NMv6ZSC6E6fnyMeRIEb9oEXdGRCC9yrBTT4xWHgcjWOuFcqFiAHErvaS50K1hl5t5WJXVGfLLWxvb705IWJhA3300yCcrMnlM";
   const stripePromise = loadStripe(publishableKey);
 
-  console.log(cartItems);
 
   async function getAllAddresses() {
     const res = await fetchAllAddresses(user?._id);
@@ -148,10 +147,8 @@ export default function Checkout() {
       sessionId: res.id,
     });
 
-    console.log(error);
   }
 
-  console.log(checkoutFormData);
 
   useEffect(() => {
     if (orderSuccess) {

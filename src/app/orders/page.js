@@ -42,7 +42,6 @@ export default function Orders() {
     if (user !== null) extractAllOrders();
   }, [user]);
 
-  console.log(allOrdersForUser);
 
   if (pageLevelLoader) {
     return (

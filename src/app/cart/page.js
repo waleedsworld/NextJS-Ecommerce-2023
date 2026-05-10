@@ -46,7 +46,6 @@ export default function Cart() {
       localStorage.setItem("cartItems", JSON.stringify(updatedData));
     }
 
-    console.log(res);
   }
 
   useEffect(() => {
