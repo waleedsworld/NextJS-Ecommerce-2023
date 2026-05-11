@@ -23,19 +23,18 @@ export default function Home() {
     getListOfProducts();
   }, []);
 
-  console.log(products);
-
   return (
     <main className="flex min-h-screen flex-col items-center justify-between p-24">
       <section className="">
-        <div className="grid max-w-screen-xl px-4 py-8 mx-suto  lg:gap-8 xl:gap-0 lg:py-16 lg:grid-cols-12">
+        <div className="grid max-w-screen-xl px-4 py-8 mx-auto  lg:gap-8 xl:gap-0 lg:py-16 lg:grid-cols-12">
           <div className="mr-auto place-self-center lg:col-span-7">
             <h1 className="max-w-2xl mb-4 text-4xl font-extrabold tracking-tight leading-none md:text-5xl xl:text-6xl">
               Best Fashion Collection
             </h1>
             <p className="max-w-2xl mb-6 font-light text-gray-500 lg:mb-8 md:text-lg lg:text-xl">
-              Quisquemos sodales suscipit tortor ditaemcos condimentum de cosmo
-              lacus meleifend menean diverra loremous.
+              Discover pieces that move with you — curated seasonal drops,
+              timeless staples, and everyday comfort. Free shipping on your
+              first order, no strings (only threads) attached.
             </p>
 
             <button
@@ -118,9 +117,9 @@ export default function Home() {
               <div className="relative block group">
                 <img
                   src="https://images.unsplash.com/photo-1618898909019-010e4e234c55?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=774&q=80"
-                  className="object-cover w-full aspect-square"
+                  className="object-cover w-full aspect-square bg-gray-100 min-h-[320px]"
                 />
-                <div className="absolute inset-0 flex flex-col items-start justify-end p-6">
+                <div className="absolute inset-0 flex flex-col items-start justify-end p-6 bg-gradient-to-t from-black/50 to-transparent">
                   <h3 className="text-xl font-medium text-white">KIDS</h3>
                   <button
                     onClick={() => router.push("/product/listing/kids")}
@@ -135,9 +134,9 @@ export default function Home() {
               <div className="relative block group">
                 <img
                   src="https://images.unsplash.com/photo-1624623278313-a930126a11c3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=774&q=80"
-                  className="object-cover w-full aspect-square"
+                  className="object-cover w-full aspect-square bg-gray-100 min-h-[320px]"
                 />
-                <div className="absolute inset-0 flex flex-col items-start justify-end p-6">
+                <div className="absolute inset-0 flex flex-col items-start justify-end p-6 bg-gradient-to-t from-black/50 to-transparent">
                   <h3 className="text-xl font-medium text-white">WOMEN</h3>
                   <button
                     onClick={() => router.push("/product/listing/women")}
@@ -152,9 +151,9 @@ export default function Home() {
               <div className="relative block group">
                 <img
                   src="https://images.unsplash.com/photo-1593795899768-947c4929449d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2672&q=80"
-                  className="object-cover w-full aspect-square"
+                  className="object-cover w-full aspect-square bg-gray-100 min-h-[320px]"
                 />
-                <div className="absolute inset-0 flex flex-col items-start justify-end p-6">
+                <div className="absolute inset-0 flex flex-col items-start justify-end p-6 bg-gradient-to-t from-black/50 to-transparent">
                   <h3 className="text-xl font-medium text-white">MEN</h3>
                   <button
                     onClick={() => router.push("/product/listing/men")}
