@@ -92,6 +92,7 @@ export default function Register() {
                         type={controlItem.type}
                         placeholder={controlItem.placeholder}
                         label={controlItem.label}
+                        autoComplete={controlItem.autoComplete}
                         onChange={(event) => {
                           setFormData({
                             ...formData,

@@ -85,6 +85,7 @@ export default function Login() {
                       type={controlItem.type}
                       placeholder={controlItem.placeholder}
                       label={controlItem.label}
+                      autoComplete={controlItem.autoComplete}
                       value={formData[controlItem.id]}
                       onChange={(event) => {
                         setFormData({
