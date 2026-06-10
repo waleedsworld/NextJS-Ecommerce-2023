@@ -1,14 +1,9 @@
 import connectToDB from "@/database";
 import User from "@/models/user";
 import { compare } from "bcryptjs";
-import Joi from "joi";
+import { loginSchema } from "@/lib/validation";
 import jwt from "jsonwebtoken";
 import { NextResponse } from "next/server";
-
-const schema = Joi.object({
-  email: Joi.string().email().required(),
-  password: Joi.string().required(),
-});
 
 export const dynamic = "force-dynamic";
 
@@ -17,7 +12,7 @@ export async function POST(req) {
 
   const { email, password } = await req.json();
 
-  const { error } = schema.validate({ email, password });
+  const { error } = loginSchema.validate({ email, password });
 
   if (error) {
     return NextResponse.json({
