@@ -1,6 +1,7 @@
 "use client";
 
 import { GlobalContext } from "@/context";
+import useExperiment from "@/hooks/useExperiment";
 import { getAllAdminProducts } from "@/services/product";
 import { useRouter } from "next/navigation";
 import { useContext, useEffect, useState } from "react";
@@ -10,6 +11,19 @@ export default function Home() {
 
   const [products, setProducts] = useState([]);
   const router = useRouter();
+
+  // A/B test the primary hero call-to-action copy.
+  const { variant: heroCtaVariant, track: trackHeroCta } =
+    useExperiment("home_hero_cta");
+  const heroCtaLabel =
+    heroCtaVariant === "urgency"
+      ? "Shop the Collection Now"
+      : "Explore Shop Collection";
+
+  function handleHeroCtaClick() {
+    trackHeroCta("hero_cta_click");
+    router.push("/product/listing/all-products");
+  }
 
   async function getListOfProducts() {
     const res = await getAllAdminProducts();
@@ -39,10 +53,10 @@ export default function Home() {
 
             <button
               type="button"
-              onClick={() => router.push("/product/listing/all-products")}
+              onClick={handleHeroCtaClick}
               className="mt-1.5 inline-block bg-black px-5 py-3 text-xs font-medium uppercase tracking-wide text-white"
             >
-              Explore Shop Collection
+              {heroCtaLabel}
             </button>
           </div>
           <div className="hidden lg:mt-0 lg:col-span-5 lg:flex">

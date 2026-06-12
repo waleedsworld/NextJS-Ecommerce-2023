@@ -31,6 +31,9 @@ managing products and orders. Comfortably built, thoughtfully worn. 🧵
 - **Mobile-friendly** — responsive layout with a collapsible mobile nav.
 - **Config by environment** — every secret (Mongo, JWT, Stripe, Firebase) is
   read from env vars, so nothing sensitive lives in the repo.
+- **Built-in A/B testing** — a tiny, dependency-free experiment harness with
+  deterministic variant assignment and an event hook. See
+  [`docs/ab-testing.md`](docs/ab-testing.md).
 
 <p align="center">
   <img src="docs/media/login.png" alt="Login page" width="49%" />
