@@ -80,6 +80,9 @@ export default function OrderDetails() {
                     <div className="pb-4 md:pb-8 w-full md:w-40">
                       <img
                         src={item && item.product && item.product.imageUrl}
+                        alt="Order Item"
+                        loading="lazy"
+                        decoding="async"
                         className="w-full hidden md:block"
                       />
                     </div>

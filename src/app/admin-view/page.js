@@ -116,6 +116,8 @@ export default function AdminView() {
                           <div key={index} className="shrink-0">
                             <img
                               alt="Order Item"
+                              loading="lazy"
+                              decoding="async"
                               className="h-24 w-24 max-w-full rounded-lg object-cover"
                               src={
                                 orderItem &&

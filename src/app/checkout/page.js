@@ -206,6 +206,8 @@ export default function Checkout() {
                   <img
                     src={item && item.productID && item.productID.imageUrl}
                     alt="Cart Item"
+                    loading="lazy"
+                    decoding="async"
                     className="m-2 h-24 w-28 rounded-md border object-cover object-center"
                   />
                   <div className="flex w-full flex-col px-4 py-4">

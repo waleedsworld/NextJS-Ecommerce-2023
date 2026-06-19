@@ -90,6 +90,8 @@ export default function CartModal() {
                       cartItem.productID.imageUrl
                     }
                     alt="Cart Item"
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover object-center"
                   />
                 </div>

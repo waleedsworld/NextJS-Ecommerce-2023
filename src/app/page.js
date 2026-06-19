@@ -49,6 +49,10 @@ export default function Home() {
             <img
               src="https://images.unsplash.com/photo-1483985988355-763728e1935b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80"
               alt="Explore Shop Collection"
+              width={1170}
+              height={780}
+              fetchPriority="high"
+              decoding="async"
             />
           </div>
         </div>
@@ -86,7 +90,9 @@ export default function Home() {
                           <div>
                             <img
                               src={productItem.imageUrl}
-                              alt="Sale Product Item"
+                              alt={productItem.name || "Sale Product Item"}
+                              loading="lazy"
+                              decoding="async"
                               className="object-cover w-full rounded aspect-square"
                             />
                           </div>
@@ -117,6 +123,9 @@ export default function Home() {
               <div className="relative block group">
                 <img
                   src="https://images.unsplash.com/photo-1618898909019-010e4e234c55?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=774&q=80"
+                  alt="Shop kids collection"
+                  loading="lazy"
+                  decoding="async"
                   className="object-cover w-full aspect-square bg-gray-100 min-h-[320px]"
                 />
                 <div className="absolute inset-0 flex flex-col items-start justify-end p-6 bg-gradient-to-t from-black/50 to-transparent">
@@ -134,6 +143,9 @@ export default function Home() {
               <div className="relative block group">
                 <img
                   src="https://images.unsplash.com/photo-1624623278313-a930126a11c3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=774&q=80"
+                  alt="Shop women's collection"
+                  loading="lazy"
+                  decoding="async"
                   className="object-cover w-full aspect-square bg-gray-100 min-h-[320px]"
                 />
                 <div className="absolute inset-0 flex flex-col items-start justify-end p-6 bg-gradient-to-t from-black/50 to-transparent">
@@ -151,6 +163,9 @@ export default function Home() {
               <div className="relative block group">
                 <img
                   src="https://images.unsplash.com/photo-1593795899768-947c4929449d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2672&q=80"
+                  alt="Shop men's collection"
+                  loading="lazy"
+                  decoding="async"
                   className="object-cover w-full aspect-square bg-gray-100 min-h-[320px]"
                 />
                 <div className="absolute inset-0 flex flex-col items-start justify-end p-6 bg-gradient-to-t from-black/50 to-transparent">
