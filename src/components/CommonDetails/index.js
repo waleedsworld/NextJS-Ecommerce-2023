@@ -6,6 +6,7 @@ import { toast } from "react-toastify";
 import ComponentLevelLoader from "../Loader/componentlevel";
 import { addToCart } from "@/services/cart";
 import Notification from "../Notification";
+import RecentlyViewed from "../RecentlyViewed";
 
 export default function CommonDetails({ item }) {
   const {
@@ -139,6 +140,8 @@ export default function CommonDetails({ item }) {
             </div>
           </div>
         </div>
+        {/* Client-side history strip of products this customer viewed earlier. */}
+        <RecentlyViewed currentItem={item} />
       </div>
       <Notification/>
     </section>
