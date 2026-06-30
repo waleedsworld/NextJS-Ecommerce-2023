@@ -47,7 +47,8 @@ export default function CommonDetails({ item }) {
                   <img
                     src={item.imageUrl}
                     className="h-full w-full max-w-full object-cover"
-                    alt="Product Details"
+                    alt={item.name || "Product Details"}
+                    decoding="async"
                   />
                 </div>
               </div>
@@ -60,7 +61,9 @@ export default function CommonDetails({ item }) {
                     <img
                       src={item.imageUrl}
                       className="h-full w-full object-cover"
-                      alt="Product Details"
+                      alt={item.name || "Product Details"}
+                      loading="lazy"
+                      decoding="async"
                     />
                   </button>
                   <button
@@ -70,7 +73,9 @@ export default function CommonDetails({ item }) {
                     <img
                       src={item.imageUrl}
                       className="h-full w-full object-cover"
-                      alt="Product Details"
+                      alt={item.name || "Product Details"}
+                      loading="lazy"
+                      decoding="async"
                     />
                   </button>
                 </div>

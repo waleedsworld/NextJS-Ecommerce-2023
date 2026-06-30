@@ -33,6 +33,8 @@ export default function CommonCart({
                               cartItem.productID.imageUrl
                             }
                             alt="Product image"
+                            loading="lazy"
+                            decoding="async"
                             className="h-24 w-25 max-w-full rounded-lg object-cover"
                           />
                         </div>

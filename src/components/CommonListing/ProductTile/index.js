@@ -10,7 +10,9 @@ export default function ProductTile({ item }) {
       <div className="overflow-hideen aspect-w-1 aspect-h-1 h-52">
         <img
           src={item.imageUrl}
-          alt="Product image"
+          alt={item.name || "Product image"}
+          loading="lazy"
+          decoding="async"
           className="h-full w-full object-cover transition-all duration-300 group-hover:scale-125"
         />
       </div>
