@@ -66,7 +66,7 @@ export default function CommonCart({
                                 componentLevelLoader.id === cartItem._id ? (
                                   <ComponentLevelLoader
                                     text={"Removing"}
-                                    color={"#0000000"}
+                                    color={"#000000"}
                                     loading={
                                       componentLevelLoader &&
                                       componentLevelLoader.loading
@@ -83,12 +83,26 @@ export default function CommonCart({
                     ))}
                   </ul>
                 ) : (
-                  <h1 className="font-bold text-lg">Your cart is Empty !</h1>
+                  <div className="flex flex-col items-center justify-center gap-4 py-16 text-center">
+                    <h1 className="text-xl font-bold text-gray-900">
+                      Your cart is empty
+                    </h1>
+                    <p className="max-w-sm text-sm text-gray-500">
+                      Looks like you haven&apos;t added anything yet. Browse the
+                      collection and find something you love.
+                    </p>
+                    <button
+                      onClick={() => router.push("/product/listing/all-products")}
+                      className="inline-block bg-black px-6 py-3 text-xs font-medium uppercase tracking-wide text-white"
+                    >
+                      Continue Shopping
+                    </button>
+                  </div>
                 )}
               </div>
               <div className="mt-6 border-t border-b py-2">
                 <div className="flex items-center justify-between">
-                  <p className="text-sm text-gray-400">Subtotal</p>
+                  <p className="text-sm text-gray-600">Subtotal</p>
                   <p className="text-lg text-black font-semibold">
                     $
                     {cartItems && cartItems.length
@@ -100,11 +114,11 @@ export default function CommonCart({
                   </p>
                 </div>
                 <div className="flex items-center justify-between">
-                  <p className="text-sm text-gray-400">Shipping</p>
+                  <p className="text-sm text-gray-600">Shipping</p>
                   <p className="text-lg text-black font-semibold">$0</p>
                 </div>
                 <div className="flex items-center justify-between">
-                  <p className="text-sm text-gray-400">Total</p>
+                  <p className="text-sm text-gray-600">Total</p>
                   <p className="text-lg text-black font-semibold">
                     $
                     {cartItems && cartItems.length

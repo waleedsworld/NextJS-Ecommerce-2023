@@ -6,8 +6,19 @@ export default function ProductTile({ item }) {
   const router = useRouter();
   
   return (
-    <div  onClick={()=> router.push(`/product/${item._id}`)}>
-      <div className="overflow-hideen aspect-w-1 aspect-h-1 h-52">
+    <div
+      onClick={() => router.push(`/product/${item._id}`)}
+      role="button"
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          router.push(`/product/${item._id}`);
+        }
+      }}
+      aria-label={`View ${item.name}`}
+    >
+      <div className="overflow-hidden aspect-w-1 aspect-h-1 h-52">
         <img
           src={item.imageUrl}
           alt={item.name || "Product image"}
@@ -40,7 +51,7 @@ export default function ProductTile({ item }) {
             <p className="mr-3 text-sm font-semibold">{`-(${item.priceDrop}%)off`}</p>
           ) : null}
         </div>
-        <h3 className="md-2 text-gray-400 text-sm">{item.name}</h3>
+        <h3 className="mb-2 text-gray-700 text-sm">{item.name}</h3>
       </div>
     </div>
   );

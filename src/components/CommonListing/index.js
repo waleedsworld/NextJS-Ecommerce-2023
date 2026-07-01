@@ -105,25 +105,31 @@ export default function CommonListing({ data }) {
           {visibleProducts.length}{" "}
           {visibleProducts.length === 1 ? "product" : "products"}
         </p>
-        <div className="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-4 sm:gap-4 lg:mt-16">
-          {visibleProducts.length
-            ? visibleProducts.map((item) => (
-                <article
-                  className="relative flex flex-col overflow-hidden border cursor-pointer"
-                  key={item._id}
-                >
-                  <ProductTile item={item} />
-                  <ProductButton item={item} />
-                </article>
-              ))
-            : null}
-        </div>
-        {/* Empty state so a no-match search never leaves a blank page. */}
-        {visibleProducts.length === 0 ? (
-          <div className="mt-16 text-center text-sm text-gray-500">
-            No products match your search.
+        {visibleProducts.length ? (
+          <div className="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-4 sm:gap-4 lg:mt-16">
+            {visibleProducts.map((item) => (
+              <article
+                className="group relative flex flex-col overflow-hidden border cursor-pointer"
+                key={item._id}
+              >
+                <ProductTile item={item} />
+                <ProductButton item={item} />
+              </article>
+            ))}
           </div>
-        ) : null}
+        ) : (
+          // Empty state so a no-match search never leaves a blank page.
+          <div className="mt-10 flex flex-col items-center justify-center gap-3 py-20 text-center">
+            <h2 className="text-xl font-semibold text-gray-900">
+              No products found
+            </h2>
+            <p className="max-w-md text-sm text-gray-500">
+              {searchTerm.trim()
+                ? "No products match your search. Try a different keyword."
+                : "There is nothing to show here just yet. Please check back soon — fresh drops are on the way."}
+            </p>
+          </div>
+        )}
       </div>
       <Notification/>
     </section>

@@ -116,7 +116,25 @@ export default function Orders() {
                       </li>
                     ))}
                   </ul>
-                ) : null}
+                ) : (
+                  <div className="flex flex-col items-center justify-center gap-4 py-16 text-center">
+                    <h1 className="text-xl font-bold text-gray-900">
+                      No orders yet
+                    </h1>
+                    <p className="max-w-sm text-sm text-gray-500">
+                      When you place an order it will show up here. Ready to find
+                      your next favourite piece?
+                    </p>
+                    <button
+                      onClick={() =>
+                        router.push("/product/listing/all-products")
+                      }
+                      className="inline-block bg-black px-6 py-3 text-xs font-medium uppercase tracking-wide text-white"
+                    >
+                      Start Shopping
+                    </button>
+                  </div>
+                )}
               </div>
             </div>
           </div>

@@ -46,6 +46,7 @@ export const registrationFormControls = [
     placeholder: "Enter your name",
     label: "Name",
     componentType: "input",
+    autoComplete: "name",
   },
   {
     id: "email",
@@ -53,6 +54,7 @@ export const registrationFormControls = [
     placeholder: "Enter your email",
     label: "Email",
     componentType: "input",
+    autoComplete: "email",
   },
   {
     id: "password",
@@ -60,6 +62,7 @@ export const registrationFormControls = [
     placeholder: "Enter your password",
     label: "Password",
     componentType: "input",
+    autoComplete: "new-password",
   },
   {
     id: "role",
@@ -87,6 +90,7 @@ export const loginFormControls = [
     placeholder: "Enter your email",
     label: "Email",
     componentType: "input",
+    autoComplete: "email",
   },
   {
     id: "password",
@@ -94,6 +98,7 @@ export const loginFormControls = [
     placeholder: "Enter your password",
     label: "Password",
     componentType: "input",
+    autoComplete: "current-password",
   },
 ];
 

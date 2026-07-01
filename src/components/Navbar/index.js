@@ -21,25 +21,17 @@ function NavItems({ isModalView = false, isAdminView, router }) {
           isModalView ? "border-none" : "border border-gray-100"
         }`}
       >
-        {isAdminView
-          ? adminNavOptions.map((item) => (
-              <li
-                className="cursor-pointer block py-2 pl-3 pr-4 text-gray-900 rounded md:p-0"
-                key={item.id}
-                onClick={() => router.push(item.path)}
-              >
-                {item.label}
-              </li>
-            ))
-          : navOptions.map((item) => (
-              <li
-                className="cursor-pointer block py-2 pl-3 pr-4 text-gray-900 rounded md:p-0"
-                key={item.id}
-                onClick={() => router.push(item.path)}
-              >
-                {item.label}
-              </li>
-            ))}
+        {(isAdminView ? adminNavOptions : navOptions).map((item) => (
+          <li key={item.id}>
+            <button
+              type="button"
+              className="cursor-pointer block w-full text-left py-2 pl-3 pr-4 text-gray-900 rounded transition-colors hover:text-black md:p-0"
+              onClick={() => router.push(item.path)}
+            >
+              {item.label}
+            </button>
+          </li>
+        ))}
       </ul>
     </div>
   );
@@ -83,14 +75,16 @@ export default function Navbar() {
     <>
       <nav className="bg-white fixed w-full z-20 top-0 left-0 border-b border-gray-200">
         <div className="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
-          <div
+          <button
+            type="button"
             onClick={() => router.push("/")}
+            aria-label="Ecommercery home"
             className="flex items-center cursor-pointer"
           >
             <span className="self-center text-2xl font-semibold whitespace-nowrap">
               Ecommercery
             </span>
-          </div>
+          </button>
           <div className="flex md:order-2 gap-2">
             {!isAdminView && isAuthUser ? (
               <Fragment>
@@ -155,9 +149,10 @@ export default function Navbar() {
             <button
               data-collapse-toggle="navbar-sticky"
               type="button"
-              className="inline-flex items-center p-2 text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-600"
+              className="inline-flex items-center p-2 text-sm text-gray-600 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-300"
               aria-controls="navbar-sticky"
-              aria-expanded="false"
+              aria-expanded={showNavModal}
+              aria-label="Open main menu"
               onClick={() => setShowNavModal(true)}
             >
               <span className="sr-only">Open main menu</span>
@@ -169,9 +164,9 @@ export default function Navbar() {
                 xmlns="http://www.w3.org/2000/svg"
               >
                 <path
-                  fill-rule="evenodd"
+                  fillRule="evenodd"
                   d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"
-                  clip-rule="evenodd"
+                  clipRule="evenodd"
                 ></path>
               </svg>
             </button>

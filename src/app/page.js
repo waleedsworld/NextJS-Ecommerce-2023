@@ -9,23 +9,31 @@ export default function Home() {
   const { isAuthUser } = useContext(GlobalContext);
 
   const [products, setProducts] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
   const router = useRouter();
 
   async function getListOfProducts() {
+    setIsLoading(true);
     const res = await getAllAdminProducts();
 
     if (res.success) {
       setProducts(res.data);
     }
+    setIsLoading(false);
   }
 
   useEffect(() => {
     getListOfProducts();
   }, []);
 
+  const saleProducts =
+    products && products.length
+      ? products.filter((item) => item.onSale === "yes").slice(0, 2)
+      : [];
+
   return (
-    <main className="flex min-h-screen flex-col items-center justify-between p-24">
-      <section className="">
+    <div className="flex min-h-screen flex-col items-center justify-between p-6 sm:p-12 lg:p-24">
+      <section className="w-full">
         <div className="grid max-w-screen-xl px-4 py-8 mx-auto  lg:gap-8 xl:gap-0 lg:py-16 lg:grid-cols-12">
           <div className="mr-auto place-self-center lg:col-span-7">
             <h1 className="max-w-2xl mb-4 text-4xl font-extrabold tracking-tight leading-none md:text-5xl xl:text-6xl">
@@ -74,41 +82,59 @@ export default function Home() {
               </div>
             </div>
             <div className="lg:col-span-2 lg:py-8">
-              <ul className="grid grid-cols-2 gap-4">
-                {products && products.length
-                  ? products
-                      .filter((item) => item.onSale === "yes")
-                      .splice(0, 2)
-                      .map((productItem) => (
-                        <li
-                          onClick={() =>
-                            router.push(`/product/${productItem._id}`)
-                          }
-                          className="cursor-pointer"
-                          key={productItem._id}
-                        >
-                          <div>
-                            <img
-                              src={productItem.imageUrl}
-                              alt={productItem.name || "Sale Product Item"}
-                              loading="lazy"
-                              decoding="async"
-                              className="object-cover w-full rounded aspect-square"
-                            />
-                          </div>
-                          <div className="mt-3">
-                            <h3 className="font-medium text-gray-900">
-                              {productItem.name}
-                            </h3>
-                            <p className="mt-1 text-sm text-gray-800">
-                              ${productItem.price}{" "}
-                              <span className="text-red-700">{`(-${productItem.priceDrop}%) Off`}</span>
-                            </p>
-                          </div>
-                        </li>
-                      ))
-                  : null}
-              </ul>
+              {isLoading ? (
+                <ul className="grid grid-cols-2 gap-4" aria-hidden="true">
+                  {[0, 1].map((n) => (
+                    <li key={n} className="animate-pulse">
+                      <div className="aspect-square w-full rounded bg-gray-200" />
+                      <div className="mt-3 h-4 w-2/3 rounded bg-gray-200" />
+                      <div className="mt-2 h-3 w-1/3 rounded bg-gray-200" />
+                    </li>
+                  ))}
+                </ul>
+              ) : saleProducts.length ? (
+                <ul className="grid grid-cols-2 gap-4">
+                  {saleProducts.map((productItem) => (
+                    <li
+                      onClick={() => router.push(`/product/${productItem._id}`)}
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          router.push(`/product/${productItem._id}`);
+                        }
+                      }}
+                      aria-label={`View ${productItem.name}`}
+                      className="cursor-pointer"
+                      key={productItem._id}
+                    >
+                      <div>
+                        <img
+                          src={productItem.imageUrl}
+                          alt={productItem.name || "Sale Product Item"}
+                          loading="lazy"
+                          decoding="async"
+                          className="object-cover w-full rounded aspect-square"
+                        />
+                      </div>
+                      <div className="mt-3">
+                        <h3 className="font-medium text-gray-900">
+                          {productItem.name}
+                        </h3>
+                        <p className="mt-1 text-sm text-gray-800">
+                          ${productItem.price}{" "}
+                          <span className="text-red-700">{`(-${productItem.priceDrop}%) Off`}</span>
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <div className="flex h-full min-h-[200px] items-center justify-center rounded bg-gray-50 p-6 text-center text-sm text-gray-500">
+                  No items on sale right now — check back soon for the next drop.
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -123,7 +149,7 @@ export default function Home() {
               <div className="relative block group">
                 <img
                   src="https://images.unsplash.com/photo-1618898909019-010e4e234c55?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=774&q=80"
-                  alt="Shop kids collection"
+                  alt="Kids fashion collection"
                   loading="lazy"
                   decoding="async"
                   className="object-cover w-full aspect-square bg-gray-100 min-h-[320px]"
@@ -143,7 +169,7 @@ export default function Home() {
               <div className="relative block group">
                 <img
                   src="https://images.unsplash.com/photo-1624623278313-a930126a11c3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=774&q=80"
-                  alt="Shop women's collection"
+                  alt="Women's fashion collection"
                   loading="lazy"
                   decoding="async"
                   className="object-cover w-full aspect-square bg-gray-100 min-h-[320px]"
@@ -163,7 +189,7 @@ export default function Home() {
               <div className="relative block group">
                 <img
                   src="https://images.unsplash.com/photo-1593795899768-947c4929449d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2672&q=80"
-                  alt="Shop men's collection"
+                  alt="Men's fashion collection"
                   loading="lazy"
                   decoding="async"
                   className="object-cover w-full aspect-square bg-gray-100 min-h-[320px]"
@@ -182,6 +208,6 @@ export default function Home() {
           </ul>
         </div>
       </section>
-    </main>
+    </div>
   );
 }
