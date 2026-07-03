@@ -1,15 +1,8 @@
 import connectToDB from "@/database";
 import User from "@/models/user";
 import { hash } from "bcryptjs";
-import Joi from "joi";
+import { registerSchema } from "@/lib/validation";
 import { NextResponse } from "next/server";
-
-const schema = Joi.object({
-  name: Joi.string().required(),
-  email: Joi.string().email().required(),
-  password: Joi.string().min(6).required(),
-  role: Joi.string().required(),
-});
 
 export const dynamic = "force-dynamic";
 
@@ -19,7 +12,7 @@ export async function POST(req) {
   const { name, email, password, role } = await req.json();
   //validate the schema
 
-  const { error } = schema.validate({ name, email, password, role });
+  const { error } = registerSchema.validate({ name, email, password, role });
 
   if (error) {
     console.log(error);
